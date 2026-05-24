@@ -38,9 +38,9 @@ CARGOS_PERMISSAO_IDS = [
     1442149655361093745
 ]
 
-NOME_FACCAO = "Croácia"
+NOME_FACCAO = "França"
 TAG_MEMBRO = "Mᴇᴍʙʀᴏ •"
-RADIO_FAC = "173"
+RADIO_FAC = "171"
 LOCAL_AREA_RISCO = "Número 4"
 COR_PADRAO = discord.Color.dark_red()
 
@@ -55,10 +55,10 @@ CHEFES = {
 REGRAS = [
     "Respeitar todos os membros da facção.",
     "Sem ordem da liderança, não iniciar ações.",
-    "Sempre usar a rádio 173 durante ações e movimentações importantes.",
+    "Sempre usar a rádio 171 durante ações e movimentações importantes.",
     "Não abandonar companheiro em ação.",
     "Farmar e contribuir com a organização.",
-    "Não vazar informações internas da Croácia.",
+    "Não vazar informações internas da França.",
     "Problemas internos devem ser tratados com a liderança.",
     "Quebra de disciplina pode gerar advertência ou remoção."
 ]
@@ -1016,7 +1016,7 @@ def criar_embed_paineltdc() -> discord.Embed:
     barra = "🟥" * barra_cheia + "⬛" * (10 - barra_cheia)
 
     embed = discord.Embed(
-        title="🇭🇷 CROÁCIA RP • PAINEL TDC",
+        title=" França RP • PAINEL TDC",
         description=(
             "```ansi\n"
             "\u001b[31m██ CENTRAL DE COMANDO ██\u001b[0m\n"
@@ -1538,12 +1538,12 @@ async def anunciar(interaction: discord.Interaction, mensagem: str):
 # RECRUTAMENTO
 # =========================
 
-class RecrutamentoModal(discord.ui.Modal, title="Recrutamento Croácia"):
+class RecrutamentoModal(discord.ui.Modal, title="Recrutamento França"):
     nome = discord.ui.TextInput(label="Seu nome", placeholder="Ex: Brenno")
     personagem = discord.ui.TextInput(label="Nome do personagem", placeholder="Ex: Carlos Silva")
     idade = discord.ui.TextInput(label="Idade", placeholder="Ex: 18")
     motivo = discord.ui.TextInput(
-        label="Por que quer entrar na Croácia?",
+        label="Por que quer entrar na França?",
         style=discord.TextStyle.paragraph,
         placeholder="Explique seu motivo..."
     )
@@ -1683,7 +1683,7 @@ class RecrutamentoView(discord.ui.View):
     def __init__(self):
         super().__init__(timeout=None)
 
-    @discord.ui.button(label="Entrar na Croácia", style=discord.ButtonStyle.danger)
+    @discord.ui.button(label="Entrar na França", style=discord.ButtonStyle.danger)
     async def recrutar(self, interaction: discord.Interaction, button: discord.ui.Button):
         await interaction.response.send_modal(RecrutamentoModal())
 
@@ -1695,7 +1695,7 @@ async def recrutamento(interaction: discord.Interaction):
         return
 
     embed = embed_base(
-        "🇭🇷 Recrutamento Croácia",
+        "Recrutamento França",
         "Clique no botão abaixo para iniciar seu recrutamento.",
         discord.Color.dark_red()
     )
@@ -2154,7 +2154,7 @@ class EmbedVisualModal(discord.ui.Modal, title="Visual do Embed"):
 class EmbedExtraModal(discord.ui.Modal, title="Autor e rodapé"):
     autor_nome = discord.ui.TextInput(
         label="Nome do autor",
-        placeholder="Ex: Liderança Croácia",
+        placeholder="Ex: Liderança França",
         required=False,
         max_length=256
     )
@@ -2167,7 +2167,7 @@ class EmbedExtraModal(discord.ui.Modal, title="Autor e rodapé"):
 
     rodape = discord.ui.TextInput(
         label="Rodapé",
-        placeholder="Ex: Croácia RP • Sistema Oficial",
+        placeholder="Ex: França RP • Sistema Oficial",
         required=False,
         max_length=2048
     )
